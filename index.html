@@ -177,7 +177,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 .story .monogram{position:sticky;top:110px}
 .monogram{display:grid;gap:1rem}
 .monogram .pair{display:grid;grid-template-columns:120px 1fr;gap:.2rem 1.4rem;align-items:center}
-.monogram .letter{height:90px;width:auto;justify-self:center;filter:drop-shadow(0 4px 14px rgba(217,178,95,.2))}
+.monogram .letter{height:90px;max-width:100%;width:auto;justify-self:center;filter:drop-shadow(0 4px 14px rgba(217,178,95,.2))}
 .monogram .pair b{font:800 5.5rem/0.95 var(--f-display)}
 .monogram .pair span{color:var(--muted);font-size:.95rem}
 .monogram .pair span strong{display:block;color:var(--text);font-size:1.15rem}
@@ -196,7 +196,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 .mv p{color:var(--muted)}
 
 /* contact */
-.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .person,.hours{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:1.5rem;display:grid;gap:.7rem;align-content:start}
 .person h3,.hours h3{font-size:1.45rem}
 .phone{text-decoration:none;font:700 1.5rem/1 var(--f-display);letter-spacing:.03em;color:var(--gold-hi);user-select:all;font-variant-numeric:tabular-nums}
@@ -379,12 +379,7 @@ footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
           </select>
         </div>
         <div class="field"><label for="f-msg">Mensaje (opcional)</label><textarea id="f-msg" name="msg"></textarea></div>
-        <div class="field"><span style="font-size:.82rem;font-weight:600;color:#cfd4df">¿Con quién quieres hablar?</span>
-          <div class="who">
-            <label><input type="radio" name="to" value="16783619234" checked> Ysbell</label>
-            <label><input type="radio" name="to" value="14707781210"> Franklin</label>
-          </div>
-        </div>
+        <input type="hidden" name="to" value="16783619234">
         <button class="btn btn-gold" type="submit">Preparar mensaje</button>
         <p class="fine">Tus datos se usan solo para contactarte. Servicios de preparación documental; no garantizamos resultados migratorios.</p>
         <div class="sent" id="sent" hidden>
@@ -487,19 +482,17 @@ footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   <section class="story" id="historia">
     <div class="wrap">
       <div class="monogram">
-        <div class="pair"><img class="letter" src="assets/fy-f.png" alt="F" width="81" height="90"><span><strong>Franklin</strong>Perea</span></div>
-        <div class="pair"><img class="letter" src="assets/fy-y.png" alt="Y" width="113" height="90"><span><strong>Ysbell</strong>Matheus</span></div>
+        <div class="pair"><img class="letter" src="assets/fy-mark.png" alt="FY" width="140" height="90"><span><strong>Ysbell Matheus</strong>Fundadora</span></div>
         <p class="fy-def"><dfn>FY · Fiscal Year</dfn> — año fiscal: el período con el que las empresas planifican, organizan y crecen.</p>
       </div>
       <div class="story-text">
         <p class="eyebrow">Nuestra historia</p>
-        <h2>Dos trayectorias, una visión compartida</h2>
-        <p>FY Business &amp; Immigration Solutions nace de la experiencia, el compromiso y las vivencias de sus fundadores, Ysbell Matheus y Franklin Perea.</p>
+        <h2>Experiencia, compromiso y empatía</h2>
+        <p>FY Business &amp; Immigration Solutions nace de la experiencia, el compromiso y las vivencias de su fundadora, Ysbell Matheus.</p>
         <p>Como inmigrantes que han recorrido el camino de la adaptación y la búsqueda de nuevas oportunidades, compartimos el mismo estatus, los mismos retos y ese sentimiento profundo de empatía que nos impulsa a ir más allá. Vivir ese proceso en carne propia es lo que hoy nos motiva a tender la mano y ayudar a más y más personas a estructurar su futuro con seguridad y confianza.</p>
         <p><strong>Ysbell</strong>, abogada titulada en Venezuela, inició su trayectoria en la gestoría migratoria en Chile y continuó en Estados Unidos como preparadora de documentos migratorios, fortaleciendo sus conocimientos mediante el estudio y la capacitación constante.</p>
-        <p><strong>Franklin</strong>, ingeniero mecánico con formación de posgrado en gerencia de proyectos y mantenimiento de equipos mineros, aporta herramientas clave de planificación, organización y gestión al desarrollo operativo de la empresa.</p>
-        <p>La confianza de nuestros clientes y el crecimiento de nuestra labor nos impulsaron a unir capacidades para crear un espacio dedicado a la preparación documental migratoria y de impuestos, ofreciendo atención personalizada, procesos organizados y un compromiso férreo con la transparencia.</p>
-        <p>FY representa las iniciales de Franklin e Ysbell. En el mundo empresarial, también significa <em>Fiscal Year</em> (año fiscal): un concepto que para nosotros encarna planificación, crecimiento y nuevas rutas hacia el éxito.</p>
+        <p>La confianza de nuestros clientes y el crecimiento de nuestra labor nos impulsaron a crear un espacio dedicado a la preparación documental migratoria y de impuestos, ofreciendo atención personalizada, procesos organizados y un compromiso férreo con la transparencia.</p>
+        <p>En el mundo empresarial, FY significa <em>Fiscal Year</em> (año fiscal): un concepto que para nosotros encarna planificación, crecimiento y nuevas rutas hacia el éxito.</p>
         <blockquote>Tu futuro merece la mejor decisión.</blockquote>
         <p class="legal-note"><strong>Nota legal:</strong> El título de abogada de Ysbell corresponde a Venezuela. En Estados Unidos no ofrecemos asesoría ni representación legal. No garantizamos resultados.</p>
       </div>
@@ -527,14 +520,6 @@ footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
           <div class="row">
             <a data-wa="ysbell" class="btn btn-wa" href="https://wa.me/16783619234" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
             <button class="btn copy" type="button" data-copy="+1 678-361-9234">Copiar número</button>
-          </div>
-        </div>
-        <div class="person">
-          <h3>Franklin Perea</h3>
-          <a class="phone" id="p-fr" href="tel:+14707781210">(470) 778-1210</a>
-          <div class="row">
-            <a data-wa="franklin" class="btn btn-wa" href="https://wa.me/14707781210" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-            <button class="btn copy" type="button" data-copy="+1 470-778-1210">Copiar número</button>
           </div>
         </div>
         <div class="hours">
@@ -674,11 +659,10 @@ let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive
 <script src="/js/i18n.js"></script>
 <script>
 // Prefilled WhatsApp first message per button, in the active language
-const WA_NUM={ysbell:'16783619234',franklin:'14707781210'};
+const WA_NUM={ysbell:'16783619234'};
 const WA_MSG={
   general:{es:'Hola, vi su página web y me interesa recibir información sobre sus servicios.',en:'Hi, I saw your website and would like to get information about your services.'},
   ysbell:{es:'Hola Ysbell, vi la página de FY y me gustaría recibir información sobre un trámite.',en:'Hi Ysbell, I saw the FY website and would like information about a service.'},
-  franklin:{es:'Hola Franklin, vi la página de FY y me gustaría recibir información sobre un trámite.',en:'Hi Franklin, I saw the FY website and would like information about a service.'},
   pay:{es:'Hola, quisiera conocer las formas de pago y los planes de pago por cuotas.',en:'Hi, I would like to know your payment options and installment plans.'},
   service:{es:'Hola, vi en su página el trámite "{s}" y me interesa saber más.',en:'Hi, I saw "{s}" on your website and would like to know more.'}
 };

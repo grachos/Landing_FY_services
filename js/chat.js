@@ -15,7 +15,7 @@
   };
   const ERR = {
     rate_limited: { es: 'Has enviado muchos mensajes. Espera unos minutos o escríbenos por WhatsApp.', en: 'Too many messages. Please wait a few minutes or message us on WhatsApp.' },
-    default: { es: 'No pude responder ahora. Escríbenos por WhatsApp: Ysbell +1 (678) 361-9234 o Franklin +1 (470) 778-1210.', en: "I couldn't answer right now. Message us on WhatsApp: Ysbell +1 (678) 361-9234 or Franklin +1 (470) 778-1210." },
+    default: { es: 'No pude responder ahora. Escríbenos por WhatsApp: Ysbell +1 (678) 361-9234.', en: "I couldn't answer right now. Message us on WhatsApp: Ysbell +1 (678) 361-9234." },
   };
 
   function bubble(role, text) {
